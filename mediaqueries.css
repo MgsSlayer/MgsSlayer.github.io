@@ -167,9 +167,10 @@
     width: 30%;
   }
   .img-box{
-    width: 75px;
+    /* shrink so all five cards fit on narrow phones */
+    width: min(75px, 14vw);
     height: 500px;
-    margin: 5px;
+    margin: 4px;
     border-radius: 50px;
     background-size: cover;
     background-position: center;
