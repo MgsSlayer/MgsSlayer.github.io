@@ -39,6 +39,7 @@
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#stack">My Stack</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#activity">Activity</a></li>
           <li><a href="#projects">Works</a></li>
@@ -73,6 +74,7 @@
           <div class="menu-links">
             <li><a href="#about" onclick="toggleMenu()">About</a></li>
             <li><a href="#stack" onclick="toggleMenu()">My Stack</a></li>
+            <li><a href="#services" onclick="toggleMenu()">Services</a></li>
             <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
             <li><a href="#activity" onclick="toggleMenu()">Activity</a></li>
             <li><a href="#projects" onclick="toggleMenu()">Works</a></li>
@@ -214,6 +216,82 @@
               <p>Kubernetes</p>
             </div>
           </div>
+        </div>
+      </div>
+      <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#services'"/>
+    </section>
+
+    <!----- SERVICES SECTION ----->
+    <section id="services">
+      <p class="section__text__p1">How I Can Help</p>
+      <h1 class="title">Services</h1>
+      <!-- scrolling marquee -->
+      <div class="services-marquee">
+        <div class="marquee-row">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="marquee-item">Web Development</span><span class="marquee-sep">&#10022;</span>
+              <span class="marquee-item">Backend &amp; APIs</span><span class="marquee-sep">&#10022;</span>
+              <span class="marquee-item">Booking &amp; Reservation Systems</span><span class="marquee-sep">&#10022;</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="marquee-item">Web Development</span><span class="marquee-sep">&#10022;</span>
+              <span class="marquee-item">Backend &amp; APIs</span><span class="marquee-sep">&#10022;</span>
+              <span class="marquee-item">Booking &amp; Reservation Systems</span><span class="marquee-sep">&#10022;</span>
+            </div>
+          </div>
+        </div>
+        <div class="marquee-row marquee-reverse">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="marquee-item">IoT &amp; Real-time Systems</span><span class="marquee-sep">&#10022;</span>
+              <span class="marquee-item">DevOps &amp; Deployment</span><span class="marquee-sep">&#10022;</span>
+              <span class="marquee-item">System Architecture</span><span class="marquee-sep">&#10022;</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="marquee-item">IoT &amp; Real-time Systems</span><span class="marquee-sep">&#10022;</span>
+              <span class="marquee-item">DevOps &amp; Deployment</span><span class="marquee-sep">&#10022;</span>
+              <span class="marquee-item">System Architecture</span><span class="marquee-sep">&#10022;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- terminal window -->
+      <div class="services-terminal">
+        <div class="terminal-bar">
+          <span class="terminal-dot dot-red"></span>
+          <span class="terminal-dot dot-yellow"></span>
+          <span class="terminal-dot dot-green"></span>
+          <span class="terminal-title">esio@portfolio: ~</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-input"><span class="terminal-prompt">$</span> <span class="terminal-command">esio --services</span></div>
+          <div class="terminal-line terminal-row terminal-head">
+            <span>SERVICE</span><span>WHAT YOU GET</span><span>STACK</span>
+          </div>
+          <div class="terminal-line terminal-row">
+            <span class="terminal-name">web-development</span><span>Responsive websites &amp; web apps</span><span class="terminal-dim">HTML, CSS, React</span>
+          </div>
+          <div class="terminal-line terminal-row">
+            <span class="terminal-name">backend-apis</span><span>Secure APIs &amp; server logic</span><span class="terminal-dim">Node.js, FastAPI, PostgreSQL</span>
+          </div>
+          <div class="terminal-line terminal-row">
+            <span class="terminal-name">booking-systems</span><span>Booking, pricing &amp; admin tools</span><span class="terminal-dim">Node.js, MongoDB</span>
+          </div>
+          <div class="terminal-line terminal-row">
+            <span class="terminal-name">iot-realtime</span><span>Live monitoring &amp; event systems</span><span class="terminal-dim">MQTT, InfluxDB, Python</span>
+          </div>
+          <div class="terminal-line terminal-row">
+            <span class="terminal-name">devops</span><span>Deploys that scale &amp; stay up</span><span class="terminal-dim">Docker, Kubernetes, Linux</span>
+          </div>
+          <div class="terminal-line terminal-row">
+            <span class="terminal-name">architecture</span><span>Designed for scale &amp; resilience</span><span class="terminal-dim">System design</span>
+          </div>
+          <div class="terminal-line terminal-summary">
+            <span class="terminal-ok">&#10004; 6 services available.</span> Run <a href="#contact" class="terminal-link">contact</a> to start a project.
+          </div>
+          <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-caret"></span></div>
         </div>
       </div>
       <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#experience'"/>
@@ -369,6 +447,7 @@
           <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#stack">My Stack</a></li>
+            <li><a href="#services">Services</a></li>
           <li><a href="#experience">Experience</a></li>
             <li><a href="#activity">Activity</a></li>
             <li><a href="#projects">Works</a></li>

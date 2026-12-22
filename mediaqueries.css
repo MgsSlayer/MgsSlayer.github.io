@@ -34,6 +34,19 @@
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }
+  /* stack column drops under the description */
+  .terminal-row {
+    grid-template-columns: 10.5rem 1fr;
+  }
+  .terminal-row > :nth-child(3) {
+    grid-column: 2;
+  }
+  .terminal-head > :nth-child(3) {
+    display: none;
+  }
+  #stack {
+    padding-bottom: 0;
+  }
   .timeline::before,
   .timeline::after {
     left: 0.6rem;
@@ -127,6 +140,26 @@
   }
   .stack-items {
     gap: 1rem 1.5rem;
+  }
+  .marquee-sep {
+    margin: 0 1.25rem;
+  }
+  .services-terminal {
+    font-size: 0.8rem;
+  }
+  .terminal-body {
+    padding: 1rem;
+  }
+  .terminal-head {
+    display: none;
+  }
+  .terminal-row {
+    grid-template-columns: 1fr;
+    margin-bottom: 0.4rem;
+  }
+  .terminal-row > :nth-child(n + 2) {
+    grid-column: 1;
+    padding-left: 1.2em;
   }
   .logo {
     font-size: 1.5rem;

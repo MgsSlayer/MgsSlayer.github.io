@@ -278,6 +278,67 @@ document.querySelectorAll('.reveal-group').forEach(group => revealObserver.obser
   });
 })();
 
+// CUSTOM CURSOR (mouse/trackpad only; touch devices keep native behaviour)
+(function() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+
+  const ball = document.createElement('div');
+  ball.className = 'cursor-ball';
+  document.body.appendChild(ball);
+  document.documentElement.classList.add('custom-cursor');
+
+  const CLICKABLE = 'a, button, [onclick], label, select, .img-box';
+
+  document.addEventListener('mousemove', e => {
+    ball.style.translate = `${e.clientX}px ${e.clientY}px`;
+    ball.classList.add('visible');
+  });
+
+  document.addEventListener('mouseover', e => {
+    ball.classList.toggle('cursor-hover', !!e.target.closest(CLICKABLE));
+    // text fields show the native I-beam instead
+    ball.classList.toggle('cursor-hidden', !!e.target.closest('input, textarea'));
+  });
+
+  document.addEventListener('mousedown', () => ball.classList.add('cursor-down'));
+  document.addEventListener('mouseup', () => ball.classList.remove('cursor-down'));
+  document.documentElement.addEventListener('mouseleave', () => ball.classList.remove('visible'));
+})();
+
+// SERVICES TERMINAL: type the command, then print each line, once it scrolls into view
+(function() {
+  const terminal = document.querySelector('.services-terminal');
+  if (!terminal || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const command = terminal.querySelector('.terminal-command');
+  const lines = terminal.querySelectorAll('.terminal-line');
+  const text = command.textContent;
+  const caret = document.createElement('span');
+  caret.className = 'terminal-caret';
+
+  // start blank; hidden lines keep their space so nothing jumps
+  command.textContent = '';
+  command.after(caret);
+  lines.forEach(line => line.classList.add('terminal-hidden'));
+
+  const observer = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    let typed = 0;
+    const typer = setInterval(() => {
+      command.textContent = text.slice(0, ++typed);
+      if (typed < text.length) return;
+      clearInterval(typer);
+      setTimeout(() => {
+        caret.remove();
+        lines.forEach((line, i) => setTimeout(() => line.classList.remove('terminal-hidden'), i * 160));
+      }, 350);
+    }, 70);
+  }, { threshold: 0.4 });
+
+  observer.observe(terminal);
+})();
+
 // COMMIT HEATMAP (GitHub + GitLab, merged)
 (function() {
   const canvas = document.getElementById('heatmap-canvas');

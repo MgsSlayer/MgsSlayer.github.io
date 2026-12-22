@@ -474,6 +474,9 @@ text-align: justify;
 #stack {
   position: relative;
   margin-bottom: 5rem;
+  /* size to content; bottom padding leaves room for the arrow */
+  height: fit-content;
+  padding-bottom: 6rem;
 }
 
 .stack-container {
@@ -837,6 +840,207 @@ body.darkmode .timeline-skills span {
     padding: 1.5rem;
 }
 
+/* SERVICES SECTION */
+
+#services {
+  position: relative;
+  margin-bottom: 5rem;
+}
+
+/* scrolling marquee */
+
+.services-marquee {
+  /* full-bleed: break out of the section's side margins */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: 2rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+}
+
+.marquee-reverse .marquee-track {
+  animation-direction: reverse;
+  animation-duration: 45s;
+}
+
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+}
+
+.marquee-item {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(2.4rem, 5.2vw, 5.6rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(53, 53, 53);
+  transition: color 300ms ease, -webkit-text-stroke-color 300ms ease;
+}
+
+body.darkmode .marquee-item {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.8);
+}
+
+.marquee-item:hover,
+body.darkmode .marquee-item:hover {
+  color: rgb(255, 140, 0);
+  -webkit-text-stroke-color: rgb(255, 140, 0);
+}
+
+.marquee-sep {
+  margin: 0 2.5rem;
+  color: rgb(255, 140, 0);
+  font-size: clamp(1.1rem, 2.2vw, 2.2rem);
+}
+
+/* the track holds two identical groups, so -50% loops seamlessly */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* terminal window */
+
+.services-terminal {
+  max-width: 56rem;
+  margin: 3rem auto 0;
+  background: #161616;
+  border: 0.1rem solid rgb(163, 163, 163);
+  border-radius: 1rem;
+  box-shadow: 5px 5px 1px 0px black;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.95rem;
+  color: #e6e6e6;
+  text-align: left;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #232323;
+  border-bottom: 1px solid #333;
+}
+
+.terminal-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.terminal-title {
+  flex: 1;
+  /* offset the dots so the title sits in the true centre */
+  margin-right: 2.75rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #8b8b8b;
+}
+
+.terminal-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+  line-height: 1.7;
+}
+
+.terminal-input {
+  margin-bottom: 0.75rem;
+}
+
+.terminal-prompt {
+  color: rgb(255, 140, 0);
+  font-weight: 700;
+}
+
+.terminal-row {
+  display: grid;
+  grid-template-columns: 11rem 18rem 1fr;
+  column-gap: 1rem;
+}
+
+.terminal-head {
+  color: #6e6e6e;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.terminal-name {
+  color: rgb(255, 140, 0);
+}
+
+.terminal-name::before {
+  content: "> ";
+  color: #6e6e6e;
+}
+
+.terminal-dim {
+  color: #8b8b8b;
+}
+
+.terminal-summary {
+  margin-top: 0.75rem;
+}
+
+.terminal-ok {
+  color: #3fb950;
+}
+
+.terminal-body a.terminal-link {
+  color: rgb(255, 140, 0);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+  text-decoration-color: rgba(255, 140, 0, 0.5);
+}
+
+.terminal-body a.terminal-link:hover {
+  text-decoration-color: rgb(255, 140, 0);
+}
+
+.terminal-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  vertical-align: text-bottom;
+  background: rgb(255, 140, 0);
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+.terminal-line {
+  transition: opacity 0.25s ease;
+}
+
+.terminal-line.terminal-hidden {
+  opacity: 0;
+}
+
 
 /* CONTACT */
 
@@ -954,6 +1158,58 @@ footer p {
   text-align: center;
 }
 
+/* CUSTOM CURSOR */
+
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+html.custom-cursor input,
+html.custom-cursor textarea {
+  cursor: text !important;
+}
+
+.cursor-ball {
+  position: fixed;
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(255, 140, 0);
+  /* dark ring keeps the ball visible over the orange hero stripes */
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: scale 0.2s ease, opacity 0.2s ease;
+}
+
+.cursor-ball.visible {
+  opacity: 0.7;
+}
+
+.cursor-ball.cursor-down {
+  scale: 0.7;
+}
+
+.cursor-ball.cursor-hover {
+  scale: 2.5;
+}
+
+.cursor-ball.visible.cursor-hover {
+  opacity: 0.35;
+}
+
+.cursor-ball.cursor-hover.cursor-down {
+  scale: 2;
+}
+
+.cursor-ball.visible.cursor-hidden {
+  opacity: 0;
+}
+
 /* DARKMODE STYLING */
 
 /* body.darkmode {
@@ -977,6 +1233,12 @@ body.darkmode {
   background-color: #212121;
   color: #ffffff;
   /* box-shadow: 0 0 20px 5px rgb(250, 250, 250);  */
+}
+
+/* these icons are solid black, so inverting makes them white */
+.details-container.darkmode .icon,
+body.darkmode .arrow {
+  filter: invert(1);
 }
 
 p.darkmode {
