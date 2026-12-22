@@ -1158,6 +1158,58 @@ footer p {
   text-align: center;
 }
 
+/* CUSTOM CURSOR */
+
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+html.custom-cursor input,
+html.custom-cursor textarea {
+  cursor: text !important;
+}
+
+.cursor-ball {
+  position: fixed;
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(255, 140, 0);
+  /* dark ring keeps the ball visible over the orange hero stripes */
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: scale 0.2s ease, opacity 0.2s ease;
+}
+
+.cursor-ball.visible {
+  opacity: 0.7;
+}
+
+.cursor-ball.cursor-down {
+  scale: 0.7;
+}
+
+.cursor-ball.cursor-hover {
+  scale: 2.5;
+}
+
+.cursor-ball.visible.cursor-hover {
+  opacity: 0.35;
+}
+
+.cursor-ball.cursor-hover.cursor-down {
+  scale: 2;
+}
+
+.cursor-ball.visible.cursor-hidden {
+  opacity: 0;
+}
+
 /* DARKMODE STYLING */
 
 /* body.darkmode {

@@ -278,6 +278,33 @@ document.querySelectorAll('.reveal-group').forEach(group => revealObserver.obser
   });
 })();
 
+// CUSTOM CURSOR (mouse/trackpad only; touch devices keep native behaviour)
+(function() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+
+  const ball = document.createElement('div');
+  ball.className = 'cursor-ball';
+  document.body.appendChild(ball);
+  document.documentElement.classList.add('custom-cursor');
+
+  const CLICKABLE = 'a, button, [onclick], label, select, .img-box';
+
+  document.addEventListener('mousemove', e => {
+    ball.style.translate = `${e.clientX}px ${e.clientY}px`;
+    ball.classList.add('visible');
+  });
+
+  document.addEventListener('mouseover', e => {
+    ball.classList.toggle('cursor-hover', !!e.target.closest(CLICKABLE));
+    // text fields show the native I-beam instead
+    ball.classList.toggle('cursor-hidden', !!e.target.closest('input, textarea'));
+  });
+
+  document.addEventListener('mousedown', () => ball.classList.add('cursor-down'));
+  document.addEventListener('mouseup', () => ball.classList.remove('cursor-down'));
+  document.documentElement.addEventListener('mouseleave', () => ball.classList.remove('visible'));
+})();
+
 // SERVICES TERMINAL: type the command, then print each line, once it scrolls into view
 (function() {
   const terminal = document.querySelector('.services-terminal');
