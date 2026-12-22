@@ -761,12 +761,19 @@ body.darkmode .timeline-skills span {
 }
 
 .img-box:nth-child(3){
+    background: url(assets/agricsync.png);
+    background-size: cover;
+    /* keep the solar panel in frame */
+    background-position: 84% center;
+}
+
+.img-box:nth-child(4){
     background: url(assets/project-1.png);
     background-size: cover;
     background-position: center;
 }
 
-.img-box:nth-child(4){
+.img-box:nth-child(5){
     background: url(assets/project-2.jpg);
     background-size: cover;
     background-position: center;
