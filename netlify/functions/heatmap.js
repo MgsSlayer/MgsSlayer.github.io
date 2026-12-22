@@ -1,19 +1,40 @@
 const GITHUB_USERNAME = "Mgsslayer";
 const GITLAB_USERNAME = "buildatech-esio.oboho";
-const DAYS = 365;
+const YEARS = 2;
+const DAYS = 365 * YEARS;
+
+// GitHub caps each contributionsCollection at one year, so ask for back-to-back windows
+function githubWindows() {
+    const windows = [];
+    for (let k = 0; k < YEARS; k++) {
+        const to = new Date();
+        to.setUTCDate(to.getUTCDate() - k * 365);
+        const from = new Date(to);
+        from.setUTCDate(from.getUTCDate() - 364);
+        windows.push({
+            from: `${from.toISOString().slice(0, 10)}T00:00:00Z`,
+            to: `${to.toISOString().slice(0, 10)}T23:59:59Z`
+        });
+    }
+    return windows;
+}
 
 async function fetchGithubCalendar() {
+    const collections = githubWindows()
+        .map((w, k) => `y${k}: contributionsCollection(from: "${w.from}", to: "${w.to}") { ...calendar }`)
+        .join("\n");
     const query = `
         query($login: String!) {
             user(login: $login) {
-                contributionsCollection {
-                    contributionCalendar {
-                        weeks {
-                            contributionDays {
-                                date
-                                contributionCount
-                            }
-                        }
+                ${collections}
+            }
+        }
+        fragment calendar on ContributionsCollection {
+            contributionCalendar {
+                weeks {
+                    contributionDays {
+                        date
+                        contributionCount
                     }
                 }
             }
@@ -35,12 +56,17 @@ async function fetchGithubCalendar() {
     }
 
     const json = await response.json();
-    const weeks = json.data.user.contributionsCollection.contributionCalendar.weeks;
+    if (json.errors) {
+        throw new Error(`GitHub API error: ${json.errors[0].message}`);
+    }
 
+    // max() so a boundary week reported by both windows never loses its count
     const counts = {};
-    weeks.forEach(week => {
-        week.contributionDays.forEach(day => {
-            counts[day.date] = day.contributionCount;
+    Object.values(json.data.user).forEach(collection => {
+        collection.contributionCalendar.weeks.forEach(week => {
+            week.contributionDays.forEach(day => {
+                counts[day.date] = Math.max(counts[day.date] || 0, day.contributionCount);
+            });
         });
     });
     return counts;
