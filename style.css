@@ -718,6 +718,8 @@ body.darkmode .timeline-skills span {
   overflow-x: auto;
   min-width: 0;
   padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(163, 163, 163) transparent;
 }
 
 #heatmap-status {

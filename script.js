@@ -356,6 +356,7 @@ document.querySelectorAll('.reveal-group').forEach(group => revealObserver.obser
   const GITLAB_SCALE = ['#fde0d0', '#fbb090', '#fc6d26', '#c94f0f'];
   const LABEL_HEIGHT = 30;
   const LABEL_WIDTH = 26;
+  const MIN_LABEL_COLUMNS = 3;
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const DAY_LABELS = { 1: 'Mon', 3: 'Wed', 5: 'Fri' };
 
@@ -407,22 +408,27 @@ document.querySelectorAll('.reveal-group').forEach(group => revealObserver.obser
     ctx.fillStyle = labelColor();
     ctx.textBaseline = 'top';
 
-    let lastMonth = null;
-    let lastYear = null;
+    const monthStarts = [];
     days.forEach((day, i) => {
-      const cellIndex = leadingBlanks + i;
-      const col = Math.floor(cellIndex / 7);
+      const col = Math.floor((leadingBlanks + i) / 7);
       const date = new Date(day.date);
       const month = date.getMonth();
-      const year = date.getFullYear();
-      if (month !== lastMonth) {
-        if (year !== lastYear) {
-          ctx.fillText(String(year), col * STEP, 0);
-        }
-        ctx.fillText(MONTHS[month], col * STEP, 15);
-        lastMonth = month;
-        lastYear = year;
+      const last = monthStarts[monthStarts.length - 1];
+      if (!last || last.month !== month) {
+        monthStarts.push({ col, month, year: date.getFullYear() });
       }
+    });
+
+    // skip a month (e.g. a partial first one) whose labels would collide with the next month's
+    let lastYear = null;
+    monthStarts.forEach((start, i) => {
+      const next = monthStarts[i + 1];
+      if (next && next.col - start.col < MIN_LABEL_COLUMNS) return;
+      if (start.year !== lastYear) {
+        ctx.fillText(String(start.year), start.col * STEP, 0);
+        lastYear = start.year;
+      }
+      ctx.fillText(MONTHS[start.month], start.col * STEP, 15);
     });
 
     days.forEach((day, i) => {
@@ -463,6 +469,9 @@ document.querySelectorAll('.reveal-group').forEach(group => revealObserver.obser
     .then(data => {
       days = data.days;
       render();
+      // open on the most recent weeks; older history is a scroll to the left
+      const scroller = canvas.parentElement;
+      scroller.scrollLeft = scroller.scrollWidth;
       if (data.errors && (data.errors.github || data.errors.gitlab)) {
         status.textContent = 'Some activity data could not be loaded.';
       }
